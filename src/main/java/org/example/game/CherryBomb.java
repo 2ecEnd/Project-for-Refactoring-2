@@ -6,14 +6,14 @@ import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
-import java.io.File;
+
 import java.util.ArrayList;
 import java.util.Iterator;
 
 public class CherryBomb extends Plant{
 
     private ArrayList<Zombie> roastedZombies;
-    transient ImageView powie;
+    transient ImageView powieEffect;
 
     public CherryBomb(int x, int y,int row,int col) {
         super(x, y, "/assets/anim_cherrybomb.gif", 4,90,68,row,col);
@@ -23,17 +23,17 @@ public class CherryBomb extends Plant{
     @Override
     public void makeImage(GridPane lawn){
         super.makeImage(lawn);
-        powie=new ImageView(new Image(getClass().getResource("/assets/powie.gif").toString(),180,160,false,false));
-        powie.setX(x-40);
-        powie.setY(y-20);
-        powie.setVisible(false);
-        powie.setDisable(true);
+        powieEffect =new ImageView(new Image(getClass().getResource("/assets/powieEffect.gif").toString(),180,160,false,false));
+        powieEffect.setX(x-40);
+        powieEffect.setY(y-20);
+        powieEffect.setVisible(false);
+        powieEffect.setDisable(true);
         this.roastedZombies = new ArrayList<Zombie>();
     }
 
     @Override
     public void attack(Pane pane) {
-        pane.getChildren().add(powie);
+        pane.getChildren().add(powieEffect);
         Thread t = new Thread(() -> {
             try {
                 Thread.sleep(1800);
@@ -46,7 +46,7 @@ public class CherryBomb extends Plant{
             mediaPlayer.play();
             img.setVisible(false);
             img.setDisable(true);
-            powie.setVisible(true);
+            powieEffect.setVisible(true);
             //System.out.println("attacking");
             synchronized (GamePlayController.allZombies)
             {
@@ -80,19 +80,19 @@ public class CherryBomb extends Plant{
                     }
                 }
             }
-            removepowie();
+            removePowieEffect();
         });
         t.start();
     }
 
-    public void removepowie(){
+    public void removePowieEffect(){
         Thread t = new Thread(() -> {
             try {
                 Thread.sleep(1250);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            powie.setVisible(false);
+            powieEffect.setVisible(false);
         });
         t.start();
         this.setHp(0);
