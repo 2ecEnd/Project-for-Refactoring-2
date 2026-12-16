@@ -15,9 +15,12 @@ import java.io.Serializable;
 import java.util.Iterator;
 
 public class LawnMower extends GameElements{
+
     int lane;
+    private int activatingThreshold = 30;
     boolean activated = false;
     String activatedPath=getClass().getResource("/assets/lawnmowerActivated.gif").toString();
+
     public LawnMower(int x, int y, int lane){
         super(x, y, "/assets/lawnmowerIdle.gif", 81, 77);
         this.path=getClass().getResource("/assets/lawnmowerIdle.gif").toString();
@@ -35,7 +38,7 @@ public class LawnMower extends GameElements{
                         Zombie z;
                             z = i.next();
                             if (z.getLane() == lane) {
-                                if (Math.abs(z.getX() - getX()) <= 30) {
+                                if (Math.abs(z.getX() - getX()) <= activatingThreshold) {
                                     if (activated == false) {
                                         activate();
                                         z.setHp(0);
@@ -68,6 +71,7 @@ public class LawnMower extends GameElements{
         animation.play();
         GamePlayController.animationTimelines.add(animation);
     }
+
     public void moveMower()
     {
         if(getX()<=1500)
@@ -75,5 +79,4 @@ public class LawnMower extends GameElements{
             setX(getX()+1);
         }
     }
-
 }
