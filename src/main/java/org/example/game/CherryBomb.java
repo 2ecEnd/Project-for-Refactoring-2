@@ -15,6 +15,8 @@ public class CherryBomb extends Plant{
     private ArrayList<Zombie> roastedZombies;
     transient ImageView powieEffect;
 
+    private final int explosionRadius = 150;
+
     public CherryBomb(int x, int y,int row,int col) {
         super(x, y, "/assets/anim_cherrybomb.gif", 4,90,68,row,col);
         this.path = getClass().getResource("/assets/anim_cherrybomb.gif").toString();
@@ -53,12 +55,10 @@ public class CherryBomb extends Plant{
                 Iterator<Zombie> i = GamePlayController.allZombies.iterator();
                 while(i.hasNext()) {
                     Zombie x = i.next();
-                    if(x.getX()<=(getX()+250) && x.getX()>=(getX()-150))
+                    if(isInExplosionRange(x))
                     {
-                        if(x.getY()<=(getY()+250) && x.getY()>=(getY()-150)) {
-                            roastedZombies.add(x);
-                            x.roastZombie();
-                        }
+                        roastedZombies.add(x);
+                        x.roastZombie();
                     }
                 }
             }
@@ -96,5 +96,18 @@ public class CherryBomb extends Plant{
         });
         t.start();
         this.setHp(0);
+    }
+
+    private boolean isInExplosionRange(Zombie zombie) {
+        double bombCenterX = getX() + width / 2.0;
+        double bombCenterY = getY() + height / 2.0;
+
+        double zombieCenterX = zombie.getX() + zombie.width / 2.0;
+        double zombieCenterY = zombie.getY() + zombie.height / 2.0;
+
+        double dx = zombieCenterX - bombCenterX;
+        double dy = zombieCenterY - bombCenterY;
+
+        return dx * dx + dy * dy <= explosionRadius * explosionRadius;
     }
 }
