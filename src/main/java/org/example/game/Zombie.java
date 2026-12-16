@@ -22,6 +22,7 @@ public abstract class Zombie extends GameElements {
     protected int attackPower;
     protected int lane;
     protected int dx;
+    protected int reachDistance = 50;
     transient protected Timeline zombieAnimation;
     protected boolean reachedPlant = false;
     protected boolean isEating = false;
@@ -29,6 +30,7 @@ public abstract class Zombie extends GameElements {
 
     public Zombie(int hp, int ap, String p, int x, int y, int width, int height, int lane) {
         super(x, y, p, width, height);
+
         this.hp = hp;
         this.attackPower = ap;
         this.lane = lane;
@@ -161,7 +163,7 @@ public abstract class Zombie extends GameElements {
                 Plant p = i.next();
                 if(p.row == getLane())
                 {
-                    if (Math.abs(p.getX()-img.getX())<=50)
+                    if (Math.abs(p.getX() - img.getX()) <= reachDistance)
                     {
                         foundPlant=1;
 
