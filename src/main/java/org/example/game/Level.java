@@ -7,6 +7,7 @@ import java.util.Collections;
 import java.util.Random;
 
 public class Level {
+
     private int levelNumber;
     private int numNormalZombie;
     private int numConeZombie;
@@ -16,37 +17,38 @@ public class Level {
     private ArrayList<Integer> availableZombies;
     private ArrayList<Integer> zombieList1;
     private ArrayList<Integer> zombieList2;
-    public Level(int n){
-        this.levelNumber=n;
+
+    public Level(int selectedLevelNumber){
+        this.levelNumber = selectedLevelNumber;
         this.availablePlants = new ArrayList<Plant>();
         this.availableZombies = new ArrayList<Integer>();
         this.zombieList1 = new ArrayList<Integer>();
         this.zombieList2 = new ArrayList<Integer>();
-        if (n>=1){
+        if (selectedLevelNumber >= 1){
             this.totalZombies = 10;
             this.numNormalZombie = 10;
             this.numConeZombie = 0;
             this.numBucketZombie = 0;
         }
-        if (n >= 2) {
+        if (selectedLevelNumber >= 2) {
             this.totalZombies = 15;
-            this.numNormalZombie =10;
-            this.numConeZombie =5;
-            this.numBucketZombie =0;
+            this.numNormalZombie = 0;
+            this.numConeZombie = 5;
+            this.numBucketZombie = 0;
         }
-        if (n>=3){
+        if (selectedLevelNumber >= 3){
             this.totalZombies = 20;
             this.numNormalZombie = 10;
             this.numConeZombie = 8;
             this.numBucketZombie = 2;
         }
-        if (n>=4){
+        if (selectedLevelNumber >= 4){
             this.totalZombies = 25;
             this.numNormalZombie = 12;
             this.numConeZombie = 9;
             this.numBucketZombie = 4;
         }
-        if (n>=5){
+        if (selectedLevelNumber >= 5){
             this.totalZombies = 30;
             this.numNormalZombie = 12;
             this.numConeZombie = 10;
