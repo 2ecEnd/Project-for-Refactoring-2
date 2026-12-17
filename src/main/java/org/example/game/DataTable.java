@@ -1,13 +1,7 @@
 package org.example.game;
 
-import javafx.scene.layout.Pane;
-
-import java.io.FileOutputStream;
 import java.io.IOException;
-import java.io.ObjectOutputStream;
 import java.io.Serializable;
-import java.text.DateFormat;
-import java.text.SimpleDateFormat;
 import java.util.*;
 
 public class DataTable implements Serializable {
@@ -17,8 +11,8 @@ public class DataTable implements Serializable {
     private int sunCount;
     private List<Plant> allPlants;
     private List<Zombie> allZombie;
-    private ArrayList<Integer> zombieList1;
-    private ArrayList<Integer> zombieList2;
+    private ArrayList<ZombieType> zombieList1;
+    private ArrayList<ZombieType> zombieList2;
     private double timeElapsed;
     private boolean status = LevelMenuController.status;
     private List<LawnMower> allLawnMowers;
@@ -35,8 +29,8 @@ public class DataTable implements Serializable {
         id++;
         this.gameId=id;
         this.sunCount=50;
-        this.zombieList1 = new ArrayList<Integer>();
-        this.zombieList2 = new ArrayList<Integer>();
+        this.zombieList1 = new ArrayList<ZombieType>();
+        this.zombieList2 = new ArrayList<ZombieType>();
         this.allZombie = Collections.synchronizedList(new ArrayList<Zombie>());
         this.allPlants = Collections.synchronizedList(new ArrayList<Plant>());
         this.allLawnMowers = Collections.synchronizedList(new ArrayList<LawnMower>());
@@ -45,14 +39,23 @@ public class DataTable implements Serializable {
         allLawnMowers.add(new LawnMower(249,LANE3+20,2));
         allLawnMowers.add(new LawnMower(243,LANE4+20,3));
         allLawnMowers.add(new LawnMower(236,LANE5+20,4));
-        Level l = new Level(levelNumber);
+        Level l = new Level(LevelPresets.getLevelConfig(levelNumber));
         zombieList1 = l.getZombieList1();
         zombieList2 = l.getZombieList2();
         status = LevelMenuController.status;
 
     }
 
-    public void update(int levelNumber, int sunCount, List<Plant> allPlants, List<Zombie> allZombie, List<LawnMower> allLawnMowers, double timeElapsed, ArrayList<Integer> zombieList1, ArrayList<Integer> zombieList2, boolean status) {
+    public void update(
+            int levelNumber,
+            int sunCount,
+            List<Plant> allPlants,
+            List<Zombie> allZombie,
+            List<LawnMower> allLawnMowers,
+            double timeElapsed,
+            ArrayList<ZombieType> zombieList1,
+            ArrayList<ZombieType> zombieList2,
+            boolean status) {
         this.sunCount = sunCount;
         this.allPlants = allPlants;
         this.allZombie = allZombie;
@@ -107,11 +110,10 @@ public class DataTable implements Serializable {
     {
         return ("Level: "+String.valueOf(levelNumber)+"                                                             Game"+String.valueOf(gameId));
     }
-    public ArrayList<Integer> getZombieList1()
-    {
+    public ArrayList<ZombieType> getZombieList1() {
         return this.zombieList1;
     }
-    public ArrayList<Integer> getZombieList2()
+    public ArrayList<ZombieType> getZombieList2()
     {
         return this.zombieList2;
     }

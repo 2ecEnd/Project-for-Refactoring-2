@@ -4,113 +4,60 @@ import javafx.scene.layout.Pane;
 
 import java.util.ArrayList;
 import java.util.Collections;
-import java.util.Random;
+import java.util.List;
 
 public class Level {
 
-    private int levelNumber;
-    private int numNormalZombie;
-    private int numConeZombie;
-    private int numBucketZombie;
     private int totalZombies;
-    private ArrayList<Plant> availablePlants;
-    private ArrayList<Integer> availableZombies;
-    private ArrayList<Integer> zombieList1;
-    private ArrayList<Integer> zombieList2;
+    private ArrayList<ZombieType> availableZombies;
+    private ArrayList<ZombieType> zombieList1;
+    private ArrayList<ZombieType> zombieList2;
 
-    public Level(int selectedLevelNumber){
-        this.levelNumber = selectedLevelNumber;
-        this.availablePlants = new ArrayList<Plant>();
-        this.availableZombies = new ArrayList<Integer>();
-        this.zombieList1 = new ArrayList<Integer>();
-        this.zombieList2 = new ArrayList<Integer>();
-        if (selectedLevelNumber >= 1){
-            this.totalZombies = 10;
-            this.numNormalZombie = 10;
-            this.numConeZombie = 0;
-            this.numBucketZombie = 0;
+    public Level(LevelConfig levelConfig){
+        this.availableZombies = new ArrayList<ZombieType>();
+        this.zombieList1 = new ArrayList<ZombieType>();
+        this.zombieList2 = new ArrayList<ZombieType>();
+
+        totalZombies = levelConfig.getNormalZombieCount() +
+                levelConfig.getConeZombieCount() +
+                levelConfig.getBucketZombieCount();
+
+        for(int i = 0; i < levelConfig.getNormalZombieCount(); i++)  {
+            this.availableZombies.add(ZombieType.NORMAL);
         }
-        if (selectedLevelNumber >= 2) {
-            this.totalZombies = 15;
-            this.numNormalZombie = 0;
-            this.numConeZombie = 5;
-            this.numBucketZombie = 0;
+        for(int i = 0; i < levelConfig.getConeZombieCount(); i++)  {
+            this.availableZombies.add(ZombieType.CONE);
         }
-        if (selectedLevelNumber >= 3){
-            this.totalZombies = 20;
-            this.numNormalZombie = 10;
-            this.numConeZombie = 8;
-            this.numBucketZombie = 2;
+        for(int i = 0; i < levelConfig.getBucketZombieCount(); i++)  {
+            this.availableZombies.add(ZombieType.BUCKET);
         }
-        if (selectedLevelNumber >= 4){
-            this.totalZombies = 25;
-            this.numNormalZombie = 12;
-            this.numConeZombie = 9;
-            this.numBucketZombie = 4;
-        }
-        if (selectedLevelNumber >= 5){
-            this.totalZombies = 30;
-            this.numNormalZombie = 12;
-            this.numConeZombie = 10;
-            this.numBucketZombie = 8;
-        }
-        for(int i = 0; i<this.numNormalZombie; i++)
-        {
-            this.availableZombies.add(0);
-        }
-        for(int j = 0; j<this.numConeZombie; j++)
-        {
-            this.availableZombies.add(1);
-        }
-        for(int k = 0; k<this.numBucketZombie; k++)
-        {
-            this.availableZombies.add(2);
-        }
+
         Collections.shuffle(availableZombies);
-        for(int m = 0; m<availableZombies.size(); m++)
-        {
-            if(m%2==0)
-            {
-                this.zombieList1.add(availableZombies.get(m));
+        for(int i = 0; i < availableZombies.size(); i++) {
+            if(i % 2 == 0) {
+                this.zombieList1.add(availableZombies.get(i));
             }
             else {
-                this.zombieList2.add(availableZombies.get(m));
+                this.zombieList2.add(availableZombies.get(i));
             }
         }
     }
 
-    public ArrayList<Integer> getZombieList1()
+    public ArrayList<ZombieType> getZombieList1()
     {
         return(this.zombieList1);
     }
 
-    public ArrayList<Integer> getZombieList2()
+    public ArrayList<ZombieType> getZombieList2()
     {
         return(this.zombieList2);
     }
 
-    public static void spawnNormalZombie(Pane pane, int lane, int laneNumber)
+    public static void spawnZombie(ZombieType zombieType, Pane pane, int laneNumber)
     {
-        NormalZombie z = new NormalZombie(1024, lane, laneNumber);
-        z.makeImage(pane);
-        GamePlayController.allZombies.add(z);
-        z.moveZombie();
-    }
-
-    public static void spawnConeZombie(Pane pane, int lane, int laneNumber)
-    {
-        ConeZombie z = new ConeZombie(1024, lane, laneNumber);
-        z.makeImage(pane);
-        GamePlayController.allZombies.add(z);
-        z.moveZombie();
-    }
-
-    public static void spawnBucketZombie(Pane pane, int lane, int laneNumber)
-    {
-        BucketZombie z = new BucketZombie(1024, lane, laneNumber);
-        z.makeImage(pane);
-        GamePlayController.allZombies.add(z);
-        z.moveZombie();
+        Zombie zombie = ZombieFactory.createZombie(zombieType, pane, laneNumber);
+        GamePlayController.allZombies.add(zombie);
+        zombie.moveZombie();
     }
 
     public int getTotalZombies()

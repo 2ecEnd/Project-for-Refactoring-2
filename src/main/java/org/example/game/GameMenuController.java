@@ -38,11 +38,21 @@ public class GameMenuController {
     private static int sunCount;
     private static List<Zombie> allZombies;
     private static double time;
-    private static ArrayList<Integer> zombieList1;
-    private static ArrayList<Integer> zombieList2;
+    private static ArrayList<ZombieType> zombieList1;
+    private static ArrayList<ZombieType> zombieList2;
 
     @FXML
-    public void initData(AnchorPane gamePlayRoot, int levelNumber, DataTable d, int sCount, List<Plant> allPlant, List<Zombie> allZombie, List<LawnMower> allLawnMowers, double timeElapsed, ArrayList<Integer> zL1, ArrayList<Integer> zL2){
+    public void initData(
+            AnchorPane gamePlayRoot,
+            int levelNumber,
+            DataTable d,
+            int sCount,
+            List<Plant> allPlant,
+            List<Zombie> allZombie,
+            List<LawnMower> allLawnMowers,
+            double timeElapsed,
+            ArrayList<ZombieType> zL1,
+            ArrayList<ZombieType> zL2){
         this.GamePlayRoot=gamePlayRoot;
         this.levelNumber=levelNumber;
         this.data=d;

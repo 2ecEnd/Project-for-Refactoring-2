@@ -70,8 +70,8 @@ public class GamePlayController {
     public static List allZombies;
     public static List allPlants;
     public static List allMowers;
-    public static ArrayList<Integer> zombieList1;
-    public static ArrayList<Integer> zombieList2;
+    public static ArrayList<ZombieType> zombieList1;
+    public static ArrayList<ZombieType> zombieList2;
     //public static ArrayList<Zombie> allZombies = new ArrayList<Zombie>();
     private static DataTable d;
     public static int wonGame = 0;
@@ -103,7 +103,7 @@ public class GamePlayController {
         wonGame = 0;
         Random rand = new Random();
         this.levelNumber = levelNumber;
-        Level l = new Level(levelNumber);
+        Level l = new Level(LevelPresets.getLevelConfig(levelNumber));
         this.l = l;
         zombieList1 = d.getZombieList1();
         zombieList2 = d.getZombieList2();
@@ -279,23 +279,9 @@ public class GamePlayController {
                 lane = LANE5;
             try
             {
-                if(zombieList1.get(0)==0) {
-                    Level.spawnNormalZombie(GamePlayRoot, lane, laneNumber);
-                    zombieList1.remove(0);
-                    updateSpawnedZombies();
-                }
-                else if(zombieList1.get(0)==1)
-                {
-                    Level.spawnConeZombie(GamePlayRoot, lane, laneNumber);
-                    zombieList1.remove(0);
-                    updateSpawnedZombies();
-                }
-                else if(zombieList1.get(0)==2)
-                {
-                    Level.spawnBucketZombie(GamePlayRoot, lane, laneNumber);
-                    zombieList1.remove(0);
-                    updateSpawnedZombies();
-                }
+                Level.spawnZombie(zombieList1.get(0), GamePlayRoot, laneNumber);
+                zombieList1.remove(0);
+                updateSpawnedZombies();
             }
             catch(IndexOutOfBoundsException e)
             {
@@ -325,23 +311,9 @@ public class GamePlayController {
                 lane = LANE5;
             try
             {
-                if(zombieList2.get(0)==0) {
-                    Level.spawnNormalZombie(GamePlayRoot, lane, laneNumber);
-                    zombieList2.remove(0);
-                    updateSpawnedZombies();
-                }
-                else if(zombieList2.get(0)==1)
-                {
-                    Level.spawnConeZombie(GamePlayRoot, lane, laneNumber);
-                    zombieList2.remove(0);
-                    updateSpawnedZombies();
-                }
-                else if(zombieList2.get(0)==2)
-                {
-                    Level.spawnBucketZombie(GamePlayRoot, lane, laneNumber);
-                    zombieList2.remove(0);
-                    updateSpawnedZombies();
-                }
+                Level.spawnZombie(zombieList2.get(0), GamePlayRoot, laneNumber);
+                zombieList2.remove(0);
+                updateSpawnedZombies();
             }
             catch(IndexOutOfBoundsException e)
             {
