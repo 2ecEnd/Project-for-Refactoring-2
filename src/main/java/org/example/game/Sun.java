@@ -1,12 +1,7 @@
 package org.example.game;
 
-import javafx.animation.AnimationTimer;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
-import javafx.event.ActionEvent;
-import javafx.event.EventHandler;
-import javafx.scene.image.Image;
-import javafx.scene.image.ImageView;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
 
@@ -14,6 +9,9 @@ public class Sun extends GameElements{
     private int x;
     private int y;
     private final int timeouttime;
+    private final int fallingThreshold = 550;
+    private final int fallingSpeed = 1;
+    private final int cost = 25;
 
     public Sun(int x, int y, boolean fallingSun)
     {
@@ -44,16 +42,16 @@ public class Sun extends GameElements{
         this.img.setOnMouseClicked(e->{
             this.img.setVisible(false);
             this.img.setDisable(true);
-            GamePlayController.updateSunCount(25);
+            GamePlayController.updateSunCount(cost);
         });
 
     }
 
     public void moveSun()
     {
-        if(getY()<=550)
+        if(getY() <= fallingThreshold)
         {
-            setY(getY()+1);
+            setY(getY() + fallingSpeed);
         }
     }
 
