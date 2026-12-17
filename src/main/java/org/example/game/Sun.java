@@ -8,7 +8,7 @@ import javafx.util.Duration;
 public class Sun extends GameElements{
     private int x;
     private int y;
-    private final int timeouttime;
+    private final int fadingTimeout;
     private final int fallingThreshold = 550;
     private final int fallingSpeed = 1;
     private final int cost = 25;
@@ -18,14 +18,14 @@ public class Sun extends GameElements{
         super(x, y, "/assets/sun.png", 50, 50);
 //      super.makeImage();
 
-        if(fallingSun) timeouttime=14000;
-        else timeouttime=5000;
+        if(fallingSun) fadingTimeout =14000;
+        else fadingTimeout =5000;
         disappearAfterTime();
     }
     public void disappearAfterTime(){
         Thread t = new Thread(() -> {
             try {
-                Thread.sleep(timeouttime);
+                Thread.sleep(fadingTimeout);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
