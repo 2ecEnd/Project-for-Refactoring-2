@@ -17,24 +17,6 @@ public class MainPageController implements Initializable {
     private AnchorPane mainRoot;
 
     @FXML
-    private Button startGame;
-
-    @FXML
-    private Button startGame1;
-
-    @FXML
-    private ImageView startgame;
-
-    @FXML
-    private ImageView exitGame;
-
-    @FXML
-    private ImageView selectLevel;
-
-    @FXML
-    private ImageView loadGame;
-
-    @FXML
     void exitGame(MouseEvent event) {
         try{
             Main.serialize();

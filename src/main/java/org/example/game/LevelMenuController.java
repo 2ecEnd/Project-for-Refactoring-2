@@ -24,9 +24,6 @@ public class LevelMenuController {
     private AnchorPane levelRoot;
 
     @FXML
-    private ImageView level1button;
-
-    @FXML
     private ImageView level2button;
 
     @FXML
@@ -50,8 +47,6 @@ public class LevelMenuController {
     @FXML
     private ImageView lock5;
 
-    @FXML
-    private ImageView backbutton;
     @FXML
     private ImageView nightTheme;
 
@@ -195,10 +190,4 @@ public class LevelMenuController {
             nightTheme.setVisible(true);
         }
     }
-
-    public static boolean getDayMode()
-    {
-        return(status);
-    }
-
 }

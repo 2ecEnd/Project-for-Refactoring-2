@@ -31,21 +31,7 @@ public class GamePlayController {
     @FXML
     private ImageView lawnImage;
     @FXML
-    private ImageView peaShooterBuy;
-    @FXML
-    private ImageView repeaterBuy;
-    @FXML
-    private ImageView cherryBombBuy;
-    @FXML
-    private ImageView jalapenoBuy;
-    @FXML
-    private ImageView wallnutBuy;
-    @FXML
-    private ImageView sunBuy;
-    @FXML
     private Label sunCountLabel;
-    @FXML
-    private ImageView GameMenuLoaderButton;
     @FXML
     private ProgressBar progressBar;
     @FXML
@@ -222,19 +208,6 @@ public class GamePlayController {
         GameMenuController controller = fxmlLoader.<GameMenuController>getController();
         controller.initData(GamePlayRoot, levelNumber,d,sunCount,allPlants, allZombies, allMowers, timeElapsed, l.getZombieList1(), l.getZombieList2());
         stage.show();
-    }
-
-    public static void removePlant(Plant p){
-        p.img.setVisible(false);
-        allPlants.remove(p);
-    }
-    public static void removeZombie(Zombie z){
-        z.img.setVisible(false);
-        allZombies.remove(z);
-    }
-    public static void removeMower(LawnMower l){
-        l.img.setVisible(false);
-        allMowers.remove(l);
     }
 
     public static void updateSunCount(int val) {

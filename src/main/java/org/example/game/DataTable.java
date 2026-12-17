@@ -93,10 +93,6 @@ public class DataTable implements Serializable {
         return levelNumber;
     }
 
-    public String getSavingTimeStamp() {
-        return savingTimeStamp;
-    }
-
     public int getSunCount() {
         return sunCount;
     }

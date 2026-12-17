@@ -22,9 +22,6 @@ public class LoadGameController {
     private ListView gameStateList;
 
     @FXML
-    private ImageView backButton;
-
-    @FXML
     private Button deleteProgress;
     ObservableList<DataTable> d= FXCollections.observableArrayList(Main.getDatabase().getDatabaseFiles());
 

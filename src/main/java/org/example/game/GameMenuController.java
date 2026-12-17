@@ -16,15 +16,6 @@ public class GameMenuController {
     private AnchorPane GamePlayRoot;
 
     @FXML
-    private AnchorPane GameMenuRoot;
-
-    @FXML
-    private ImageView returnToMainMenuButton;
-
-    @FXML
-    private ImageView saveGameButton;
-
-    @FXML
     private ImageView restartGameButton;
 
     @FXML
