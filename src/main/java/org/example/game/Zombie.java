@@ -1,17 +1,13 @@
 package org.example.game;
 
 import javafx.animation.Animation;
-import javafx.animation.AnimationTimer;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.scene.image.Image;
-import javafx.scene.layout.Pane;
 import javafx.scene.media.Media;
 import javafx.scene.media.MediaPlayer;
 import javafx.util.Duration;
 
-import java.io.File;
-import java.io.Serializable;
 import java.util.Iterator;
 
 public abstract class Zombie extends GameElements {
@@ -21,7 +17,8 @@ public abstract class Zombie extends GameElements {
     protected int y;
     protected int attackPower;
     protected int lane;
-    protected int dx;
+    protected boolean isWalking;
+    protected int walkingSpeed = 1;
     protected int reachDistance = 50;
     transient protected Timeline zombieAnimation;
     protected boolean reachedPlant = false;
@@ -34,7 +31,7 @@ public abstract class Zombie extends GameElements {
         this.hp = hp;
         this.attackPower = ap;
         this.lane = lane;
-        this.dx = -1;
+        this.isWalking = true;
         this.chomping = new Timeline();
     }
 
@@ -80,7 +77,7 @@ public abstract class Zombie extends GameElements {
 
     public void roastZombie(){
         img.setImage(new Image(getClass().getResource("/assets/burntZombie.gif").toString(), (double) 68,(double) 118,false,false));
-        this.dx=0;
+        this.isWalking = false;
         this.hp = 0;
         this.chomping.stop();
         GamePlayController.numZombiesKilled+=1;
@@ -123,7 +120,10 @@ public abstract class Zombie extends GameElements {
     {
         if(getX()>220 && this.hp>0)
         {
-            setX(getX()+this.dx);
+            if (this.isWalking) {
+                setX(getX() - walkingSpeed);
+            }
+
             try{
                 eatPlant();
             }
@@ -177,14 +177,14 @@ public abstract class Zombie extends GameElements {
                             Timeline chomp = new Timeline(new KeyFrame(Duration.millis(1000), e -> chompPlant()));
                             chomp.setCycleCount(1000);
                             chomp.play();
-                            this.dx = 0;
+                            this.isWalking = false;
                             this.chomping = chomp;
                             GamePlayController.animationTimelines.add(chomp);
                             isEating = false;
                         }
                         if(foundPlant==1)
                         {
-                            this.dx = 0;
+                            this.isWalking = false;
                             p.setHp(p.getHp()-this.attackPower);
                             if(p.getHp()<=0)
                             {
@@ -192,7 +192,7 @@ public abstract class Zombie extends GameElements {
                                 GamePlayController.allPlants.remove(p);
                                 p.img.setVisible(false);
                                 p.img.setDisable(true);
-                                this.dx = -1;
+                                this.isWalking = true;
                                 this.reachedPlant = false;
                                 this.chomping.stop();
                             }
@@ -200,7 +200,7 @@ public abstract class Zombie extends GameElements {
                     }
                     else
                     {
-                        this.dx = -1;
+                        this.isWalking = true;
                         this.reachedPlant = false;
                         if(this.chomping!=null)
                         {
@@ -210,13 +210,13 @@ public abstract class Zombie extends GameElements {
                 }
                 else
                 {
-                    this.dx = -1;
+                    this.isWalking = true;
                 }
             }
         }
         if(foundPlant==0)
         {
-            this.dx = -1;
+            this.isWalking = true;
             if(this.chomping!=null)
             {
                 this.chomping.stop();
