@@ -18,9 +18,9 @@ public class Pea extends GameElements{
     private boolean flag;
     private int thispea;
     public Pea(int x, int y, int plantPosition, int lane) {
-        super(x, y, "/assets/pea.png",20,20);
+        super(x, y, "/pea.png",20,20);
 //        super.makeImage();
-        this.path = getClass().getResource("/assets/pea.png").toString();
+        this.path = ResourceLoader.getPath("/pea.png");
         this.plantPosition = plantPosition;
         this.lane = lane;
         thispea = peaID++;
@@ -66,7 +66,7 @@ public class Pea extends GameElements{
                         img.setVisible(false);
                         img.setDisable(true);
                         peaAnimation.stop();
-                        Media splat = new Media(getClass().getResource("/assets/sounds/splat3.wav").toString());
+                        Media splat = ResourceLoader.loadMedia("/sounds/splat3.wav");
                         MediaPlayer mediaPlayer = new MediaPlayer(splat);
                         mediaPlayer.setAutoPlay(true);
                         mediaPlayer.play();

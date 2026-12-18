@@ -17,8 +17,8 @@ public class Jalapeno extends Plant {
     transient private ImageView[] fireViews;
 
     public Jalapeno(int x, int y,int row,int col) {
-        super(x, y, "/assets/jalapeno.gif", 4,100,100,row,col);
-        this.path=getClass().getResource("/assets/jalapeno.gif").toString();
+        super(x, y, "/jalapeno.gif", 4,100,100,row,col);
+        this.path = ResourceLoader.getPath("/jalapeno.gif");
         //System.out.println("Placed plant");
         fireViews=new ImageView[9];;
     }
@@ -26,7 +26,12 @@ public class Jalapeno extends Plant {
     public void makeImage(GridPane lawn){
         super.makeImage(lawn);
         for(int i=0;i<9;i++){
-            fireViews[i]=new ImageView(new Image(getClass().getResource("/assets/jalapenoFire.gif").toString(),(double) 100, (double) 100, false,false));
+            fireViews[i] = ResourceLoader.loadImageView(
+                    "/jalapenoFire.gif",
+                    100,
+                    100,
+                    false,
+                    false);
             fireViews[i].setDisable(true);
             fireViews[i].setVisible(false);
             lawn.add(fireViews[i],i,this.row,1,1);
@@ -44,7 +49,7 @@ public class Jalapeno extends Plant {
             }
             img.setVisible(false);
             img.setDisable(true);
-            Media explode = new Media(getClass().getResource("/assets/sounds/jalapeno.wav").toString());
+            Media explode = ResourceLoader.loadMedia("/sounds/jalapeno.wav");
             MediaPlayer mediaPlayer = new MediaPlayer(explode);
             mediaPlayer.setAutoPlay(true);
             mediaPlayer.play();
@@ -84,7 +89,7 @@ public class Jalapeno extends Plant {
         t.start();
     }
 
-   public void removefire(){
+    public void removefire(){
         Thread t = new Thread(() -> {
             try {
                 Thread.sleep(1500);

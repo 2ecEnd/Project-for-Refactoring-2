@@ -35,19 +35,19 @@ public class MainPageController implements Initializable {
 
     @FXML
     void showAlmanac(MouseEvent event) throws Exception {
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/Almanac.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/Almanac.fxml");
         mainRoot.getChildren().setAll(pane);
     }
 
     @FXML
     void showLevelMenu(MouseEvent event) throws Exception {
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/LevelMenu.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/LevelMenu.fxml");
         mainRoot.getChildren().setAll(pane);
     }
 
     @FXML
     void showSavedGames(MouseEvent event) throws Exception{
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/loadGame.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/loadGame.fxml");
         mainRoot.getChildren().setAll(pane);
     }
 

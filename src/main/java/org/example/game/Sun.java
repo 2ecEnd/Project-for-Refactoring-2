@@ -15,7 +15,7 @@ public class Sun extends GameElements{
 
     public Sun(int x, int y, boolean fallingSun)
     {
-        super(x, y, "/assets/sun.png", 50, 50);
+        super(x, y, "/sun.png", 50, 50);
 //      super.makeImage();
 
         if(fallingSun) fadingTimeout =14000;

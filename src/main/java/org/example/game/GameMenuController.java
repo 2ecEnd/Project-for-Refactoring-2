@@ -87,7 +87,7 @@ public class GameMenuController {
     void showMainMenu(MouseEvent event) throws IOException {
         GamePlayController.gameStatus = false;
         GamePlayController.endAnimations();
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/MainPage.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/MainPage.fxml");
         GamePlayRoot.getChildren().setAll(pane);
         Stage stage = (Stage) restartGameButton.getScene().getWindow();
         stage.close();

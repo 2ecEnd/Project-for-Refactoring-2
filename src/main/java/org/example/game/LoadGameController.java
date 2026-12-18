@@ -39,7 +39,7 @@ public class LoadGameController {
 
     @FXML
     void loadPrevMenu(MouseEvent event) throws IOException {
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/MainPage.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/MainPage.fxml");
         loadGameRoot.getChildren().setAll(pane);
     }
 

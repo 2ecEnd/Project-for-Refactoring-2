@@ -28,7 +28,7 @@ public class Main extends Application {
 
 
     public void addMusic() {
-        Media sound = new Media(getClass().getResource("/assets/background.wav").toString());
+        Media sound = ResourceLoader.loadMedia("/background.wav");
         mediaPlayer = new MediaPlayer(sound);
         mediaPlayer.setAutoPlay(true);
         mediaPlayer.setCycleCount(MediaPlayer.INDEFINITE);

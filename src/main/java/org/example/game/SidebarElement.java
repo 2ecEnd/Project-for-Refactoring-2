@@ -30,11 +30,11 @@ public class SidebarElement extends GameElements{
         int width=97;
         int height=58;
         allElements=new HashMap<Integer, SidebarElement>();
-        path="file:assets/sunflowerCard.png";
+        path="file:/sunflowerCard.png";
         x=24;
         y=79;
         if(level>=1){
-            path="/assets/sunflowerCard.png";
+            path="/sunflowerCard.png";
             x=24;
             y=79;
             SidebarElement sunflowerCard=new SidebarElement(x,y,path,width,height,50);
@@ -49,7 +49,7 @@ public class SidebarElement extends GameElements{
             });
         }
         if(level>=1){
-            path="/assets/peashooterCard.png";
+            path="/peashooterCard.png";
             x=22;
             y=147;
             SidebarElement peashooterCard=new SidebarElement(x,y,path,width,height,100);
@@ -64,7 +64,7 @@ public class SidebarElement extends GameElements{
             });
         }
         if (level>=2){
-            path="/assets/wallnutCard.png";
+            path="/wallnutCard.png";
             x=22;
             y=217;
             SidebarElement wallnutCard=new SidebarElement(x,y,path,width,height,50);
@@ -79,7 +79,7 @@ public class SidebarElement extends GameElements{
             });
         }
         if (level>=3) {
-            path="/assets/cherrybombCard.png";
+            path="/cherrybombCard.png";
             x=22;
             y=284;
             SidebarElement cherrybombCard=new SidebarElement(x,y,path,width,height,150);
@@ -94,7 +94,7 @@ public class SidebarElement extends GameElements{
             });
         }
         if(level>=4) {
-            path="/assets/repeaterCard.png";
+            path="/repeaterCard.png";
             x=23;
             y=352;
             SidebarElement repeaterCard=new SidebarElement(x,y,path,width,height,200);
@@ -109,7 +109,7 @@ public class SidebarElement extends GameElements{
             });
         }
         if (level>=5) {
-            path="/assets/jalapenoCard.png";
+            path="/jalapenoCard.png";
             x=24;
             y=420;
             SidebarElement jalapenoCard=new SidebarElement(x,y,path,width,height,125);
@@ -124,7 +124,7 @@ public class SidebarElement extends GameElements{
             });
 
         }
-        String border_path = SidebarElement.class.getResource("/assets/selectedCardBorder.png").toString();
+        String border_path = ResourceLoader.getPath("/selectedCardBorder.png");
         selectedBorder = new ImageView(new Image(border_path,110.0,72.0,false,false));
         pane.getChildren().add(selectedBorder);
         selectedBorder.setVisible(false);
@@ -152,7 +152,7 @@ public class SidebarElement extends GameElements{
 
     public void setDisabledOn(Pane pane){
         this.isDisabled=true;
-        ImageView im =new ImageView(new Image(getClass().getResource("/assets/lock.png").toString(),50.0,50.0,false,false));
+        ImageView im = ResourceLoader.loadImageView("/lock.png",50.0,50.0,false,false);
         im.setX(this.getX()+20);
         im.setY(this.getY());
         pane.getChildren().add(im);

@@ -14,8 +14,8 @@ import javafx.util.Duration;
 public class Sunflower extends Plant{
     transient private Timeline sunProducer;
     public Sunflower(int x, int y,int row,int col){
-        super(x,y,"/assets/sunflower.gif",100,73,74,row,col);
-        this.path = getClass().getResource("/assets/sunflower.gif").toString();
+        super(x,y,"/sunflower.gif",100,73,74,row,col);
+        this.path = ResourceLoader.getPath("/sunflower.gif");
     }
 
     @Override

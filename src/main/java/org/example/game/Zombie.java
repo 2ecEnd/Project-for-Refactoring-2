@@ -59,7 +59,7 @@ public abstract class Zombie extends GameElements {
                 if(this==GamePlayController.allZombies.get(i))
                 {
                     GamePlayController.allZombies.remove(i);
-                    Media yuck = new Media(getClass().getResource("/assets/sounds/yuck.wav").toString());
+                    Media yuck = ResourceLoader.loadMedia("/sounds/yuck.wav");
                     MediaPlayer mediaPlayer = new MediaPlayer(yuck);
                     mediaPlayer.setAutoPlay(true);
                     mediaPlayer.play();
@@ -69,14 +69,14 @@ public abstract class Zombie extends GameElements {
             }
         }
         if (hp<=7) {
-            img.setImage(new Image(getClass().getResource("/assets/normalzombie.gif").toString(), (double) 68,(double) 118,false,false));
+            img.setImage(ResourceLoader.loadImage("/normalzombie.gif", 68, 118,false,false));
             this.width=68;
             this.height=118;
         }
     }
 
     public void roastZombie(){
-        img.setImage(new Image(getClass().getResource("/assets/burntZombie.gif").toString(), (double) 68,(double) 118,false,false));
+        img.setImage(ResourceLoader.loadImage("/burntZombie.gif", 68, 118,false,false));
         this.isWalking = false;
         this.hp = 0;
         this.chomping.stop();
@@ -101,7 +101,7 @@ public abstract class Zombie extends GameElements {
     public void checkReachedHouse() {
         if (img.getX() <= 220) {
             GamePlayController.wonGame = -1;
-            Media brainz = new Media(getClass().getResource("/assets/sounds/brainz.wav").toString());
+            Media brainz = ResourceLoader.loadMedia("/sounds/brainz.wav");
             MediaPlayer mediaPlayer = new MediaPlayer(brainz);
             mediaPlayer.setAutoPlay(true);
             mediaPlayer.play();
@@ -143,7 +143,7 @@ public abstract class Zombie extends GameElements {
 
     public void chompPlant()
     {
-        Media chomp = new Media(getClass().getResource("/assets/sounds/chomp.wav").toString());
+        Media chomp = ResourceLoader.loadMedia("/sounds/chomp.wav");
         MediaPlayer mediaPlayer = new MediaPlayer(chomp);
         mediaPlayer.setAutoPlay(true);
         mediaPlayer.setStartTime(Duration.seconds(0));

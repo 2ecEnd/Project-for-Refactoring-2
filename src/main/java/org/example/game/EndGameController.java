@@ -1,10 +1,8 @@
 package org.example.game;
 
 import javafx.fxml.FXML;
-import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.AnchorPane;
@@ -42,13 +40,13 @@ public class EndGameController {
 
     @FXML
     void goToMainMenu(MouseEvent event) throws IOException {
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/MainPage.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/MainPage.fxml");
         endGame.getChildren().setAll(pane);
     }
 
     @FXML
     void goToNextLevel(MouseEvent event) throws IOException{
-        AnchorPane pane= FXMLLoader.load(getClass().getResource("/LevelMenu.fxml"));
+        AnchorPane pane = ResourceLoader.getAnchorPane("/LevelMenu.fxml");
         endGame.getChildren().setAll(pane);
     }
 
@@ -62,6 +60,7 @@ public class EndGameController {
         youAteZombiesBrains.setVisible(false);
         plantName.setVisible(false);
     }
+
     @FXML
     public void initData(int levelNumber, boolean gameWin,DataTable d){
         Main.getDatabase().removeData(d);
@@ -81,24 +80,23 @@ public class EndGameController {
                 nextLevelButton.setDisable(false);
                 if(levelNumber==1){
                     plantName.setText("Walnut");
-                    plantImage.setImage(new Image(getClass().getResource("/assets/L2.png").toString()));
+                    plantImage.setImage(ResourceLoader.loadImage("/L2.png"));
                 }
                 else if(levelNumber==2){
                     plantName.setText("Cherry Bomb");
-                    plantImage.setImage(new Image(getClass().getResource("/assets/L3.png").toString()));
+                    plantImage.setImage(ResourceLoader.loadImage("/L3.png"));
                 }
                 else if(levelNumber==3){
                     plantName.setText("Repeater");
-                    plantImage.setImage(new Image(getClass().getResource("/assets/L4.png").toString()));
+                    plantImage.setImage(ResourceLoader.loadImage("/L4.png"));
                 }
                 else if(levelNumber==4){
                     plantName.setText("Jalapeno");
-                    plantImage.setImage(new Image(getClass().getResource("/assets/L5.png").toString()));
+                    plantImage.setImage(ResourceLoader.loadImage("/L5.png"));
                 }
             }
 
         }
 
     }
-
 }

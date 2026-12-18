@@ -13,8 +13,8 @@ public class Shovel extends GameElements{
     private static Shovel shovel;
 
     private Shovel(){
-        super(500,10,"/assets/Shovel.png",60,60);
-        this.path = getClass().getResource("/assets/Shovel.png").toString();
+        super(500,10,"/Shovel.png",60,60);
+        this.path = ResourceLoader.getPath("/Shovel.png");
     }
     public boolean isIsDisabled(){
         return isDisabled;

@@ -70,7 +70,7 @@ public class GamePlayController {
 
     public void initialize() throws Exception {
         l = null;
-        Media wave = new Media(getClass().getResource("/assets/sounds/zombies_are_coming.wav").toString());
+        Media wave = ResourceLoader.loadMedia("/sounds/zombies_are_coming.wav");
         MediaPlayer mediaPlayer = new MediaPlayer(wave);
         mediaPlayer.setAutoPlay(true);
         mediaPlayer.setStartTime(Duration.seconds(0));
@@ -117,7 +117,7 @@ public class GamePlayController {
         }
         else
         {
-            String lawn_path = getClass().getResource("/assets/lawn_night.png").toString();
+            String lawn_path = ResourceLoader.getPath("/lawn_night.png");
             Image lawn = new Image(lawn_path, 1024, 600, false, false);
             lawnImage.setImage(lawn);
             zombieSpawner1(rand, 25);
@@ -319,7 +319,7 @@ public class GamePlayController {
             shovel.disable();
             if (colIndex != null && rowIndex != null) {
                 //System.out.println("shovelling"+colIndex+" "+rowIndex);
-                Media shove = new Media(getClass().getResource("/assets/sounds/plant.wav").toString());
+                Media shove = ResourceLoader.loadMedia("/sounds/plant.wav");
                 MediaPlayer mediaPlayer = new MediaPlayer(shove);
                 mediaPlayer.setAutoPlay(true);
                 mediaPlayer.play();
@@ -373,7 +373,7 @@ public class GamePlayController {
 
     public void placePlant(int val, int x, int y,int row,int col) {
         Plant p;
-        Media plant = new Media(getClass().getResource("/assets/sounds/plant.wav").toString());
+        Media plant = ResourceLoader.loadMedia("/sounds/plant.wav");
         MediaPlayer mediaPlayer = new MediaPlayer(plant);
         mediaPlayer.setAutoPlay(true);
         mediaPlayer.play();

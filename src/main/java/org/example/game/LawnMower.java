@@ -19,12 +19,12 @@ public class LawnMower extends GameElements{
     int lane;
     private int activatingThreshold = 30;
     boolean activated = false;
-    String activatedPath=getClass().getResource("/assets/lawnmowerActivated.gif").toString();
+    String activatedPath = "/lawnmowerActivated.gif";
 
     public LawnMower(int x, int y, int lane){
-        super(x, y, "/assets/lawnmowerIdle.gif", 81, 77);
-        this.path=getClass().getResource("/assets/lawnmowerIdle.gif").toString();
-        this.lane=lane;
+        super(x, y, "/lawnmowerIdle.gif", 81, 77);
+        this.path = ResourceLoader.getPath("/lawnmowerIdle.gif");
+        this.lane = lane;
     }
 
     public void checkZombie()
@@ -60,8 +60,8 @@ public class LawnMower extends GameElements{
     }
 
     public void activate(){
-        img.setImage(new Image(activatedPath, 81, 77, false, false));
-        Media lawnmower = new Media(getClass().getResource("/assets/sounds/lawnmower.wav").toString());
+        img.setImage(ResourceLoader.loadImage(activatedPath, 81, 77, false, false));
+        Media lawnmower = ResourceLoader.loadMedia("/sounds/lawnmower.wav");
         MediaPlayer mediaPlayer = new MediaPlayer(lawnmower);
         mediaPlayer.setAutoPlay(true);
         mediaPlayer.setVolume(1000);

@@ -1,6 +1,5 @@
 package org.example.game;
 
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Pane;
@@ -18,14 +17,19 @@ public class CherryBomb extends Plant{
     private final int explosionRadius = 150;
 
     public CherryBomb(int x, int y,int row,int col) {
-        super(x, y, "/assets/anim_cherrybomb.gif", 4,90,68,row,col);
-        this.path = getClass().getResource("/assets/anim_cherrybomb.gif").toString();
+        super(x, y, "/anim_cherrybomb.gif", 4,90,68,row,col);
+        this.path = ResourceLoader.getPath("/anim_cherrybomb.gif");
     }
 
     @Override
     public void makeImage(GridPane lawn){
         super.makeImage(lawn);
-        powieEffect =new ImageView(new Image(getClass().getResource("/assets/powieEffect.gif").toString(),180,160,false,false));
+        powieEffect = ResourceLoader.loadImageView(
+                "/powieEffect.gif",
+                180,
+                160,
+                false,
+                false);
         powieEffect.setX(x-40);
         powieEffect.setY(y-20);
         powieEffect.setVisible(false);
@@ -42,7 +46,7 @@ public class CherryBomb extends Plant{
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
-            Media explode = new Media(getClass().getResource("/assets/sounds/cherrybomb.wav").toString());
+            Media explode = ResourceLoader.loadMedia("/sounds/cherrybomb.wav");
             MediaPlayer mediaPlayer = new MediaPlayer(explode);
             mediaPlayer.setAutoPlay(true);
             mediaPlayer.play();
